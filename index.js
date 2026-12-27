@@ -15,7 +15,10 @@ mongoose
   .then(() => console.log("Connected to MongoDB"))
   .catch((error) => console.error("MongoDB connection error:", error));
 
-// Routes (we will plug them here soon)
+// Routes 
+const authRoutes = require("./routes/authRoutes");
+app.use("/api/auth",authRoutes)
+
 
 // Start server
 const PORT = process.env.PORT || 4000;
