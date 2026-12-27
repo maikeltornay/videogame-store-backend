@@ -57,4 +57,29 @@ const login = async (req, res) => {
   }
 };
 
-module.exports = { register, login };
+const updateProfile = async (req, res) => {
+  try {
+    const { username, avatar, password } = req.body;
+    const updates = {};
+    if (username) {
+      updates.username = username;
+    }
+    if (avatar) {
+      updates.avatar = avatar;
+    }
+    if (password) {
+      const salt = await bcrypt.genSalt(10);
+      updates.password = await bcrypt.hash(password, salt);
+    }
+    const updatedUser = await User.findByIdAndUpdate(req.user.id, updates, {
+      new: true,
+    }).select("-password");
+    return res
+      .status(200)
+      .json({ message: "Profile updated", user: updatedUser });
+  } catch (error) {
+    res.status(500).json({ message: "Server error", error: error.message });
+  }
+};
+
+module.exports = { register, login, updateProfile };
