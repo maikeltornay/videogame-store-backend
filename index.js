@@ -17,7 +17,9 @@ mongoose
 
 // Routes 
 const authRoutes = require("./routes/authRoutes");
-app.use("/api/auth",authRoutes)
+app.use("/api/auth",authRoutes);
+const productRoutes = require("./routes/productRoutes");
+app.use("/api/products",productRoutes);
 
 
 // Start server
