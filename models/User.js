@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 
+//user schema for auth and profile update
 const userSchema = new mongoose.Schema(
   {
     username: { type: String, required: true, trim: true },

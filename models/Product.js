@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 
+//protduct schema linked to the user
 const productSchema = new mongoose.Schema(
   {
     title: { type: String, required: true, trim: true },
