@@ -9,6 +9,6 @@ const authMiddleware = require("../middlewares/authMiddleware");
 
 router.post("/register", register);
 router.post("/login", login);
-router.put("/profile",authMiddleware, updateProfile); // requires and checks token at an update
+router.put("/profile", authMiddleware, updateProfile); // requires and checks token at an update
 
 module.exports = router;
